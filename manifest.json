@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "TeX Lift - Selection Math to LaTeX",
+  "version": "1.0.0",
+  "description": "Copy KaTeX and MathJax formulas in the selected range as one LaTeX formula per line.",
+  "permissions": ["activeTab", "contextMenus", "storage", "clipboardWrite"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "TeX Lift",
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file://*/*"],
+      "js": ["page-bridge.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*", "file://*/*"],
+      "js": [
+        "adapters/ChatGPT.js",
+        "adapters/Gemini.js",
+        "adapters/Kimi.js",
+        "adapters/Qwen.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "copy-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+L",
+        "mac": "Alt+Shift+L"
+      },
+      "description": "Copy selected formulas as LaTeX"
+    }
+  }
+}

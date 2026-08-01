@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeX Lift</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">∮</span>
+      <div>
+        <h1>TeX Lift</h1>
+        <p>選択範囲から LaTeX を抽出</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="badge" id="badge-katex">KaTeX</span>
+      <span class="badge" id="badge-mathjax">MathJax</span>
+      <span class="count" id="count"></span>
+    </div>
+  </header>
+
+  <section class="option-row">
+    <label class="switch">
+      <input type="checkbox" id="delimiter-enabled">
+      <span class="switch-ui" aria-hidden="true"></span>
+      <span>デリミタを付ける</span>
+    </label>
+  </section>
+
+  <section class="segmented" role="group" aria-label="デリミタ形式">
+    <button type="button" data-delimiter-style="dollar">$...$</button>
+    <button type="button" data-delimiter-style="paren" class="active">\(...\)</button>
+  </section>
+
+  <main id="list" class="list" tabindex="0"></main>
+
+  <footer class="footer">
+    <button type="button" id="copy-all" class="copy-all">すべてコピー</button>
+    <p>右クリックメニュー / Alt+Shift+L でも実行できます</p>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
